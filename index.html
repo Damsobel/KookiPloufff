@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>KookiPlouf — Gestion de stock (PWA)</title>
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📦</div>
+      <div class="title">
+        <h1>KookiPlouf — Stock</h1>
+        <p class="subtitle">Local, rapide, installable sur Android</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnImport" class="secondary">Importer</button>
+      <input type="file" id="fileInput" accept=".json,.csv,text/csv,application/json" style="display:none">
+      <button id="btnExportCSV" class="secondary">Export CSV</button>
+      <button id="btnExportJSON" class="secondary">Export JSON</button>
+      <button id="btnAdd" class="primary">Nouvel article</button>
+      <button id="btnSamples" class="ghost">Exemples</button>
+      <button id="btnClear" class="danger">Tout vider</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <div class="search-wrap">
+        <input id="search" placeholder="Rechercher nom, SKU, lieu, fournisseur…" />
+      </div>
+      <select id="categoryFilter">
+        <option value="__all">Toutes les catégories</option>
+      </select>
+    </section>
+
+    <section class="metrics" id="metrics"></section>
+
+    <section class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-key="sku">SKU</th>
+            <th data-key="name">Nom</th>
+            <th data-key="category">Catégorie</th>
+            <th data-key="qty">Stock</th>
+            <th data-key="minQty">Min</th>
+            <th data-key="cost">Coût</th>
+            <th data-key="price">Prix</th>
+            <th data-key="location">Lieu</th>
+            <th data-key="supplier">Fournisseur</th>
+            <th data-key="updatedAt">Maj</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm" class="form">
+      <h3 id="formTitle">Nouvel article</h3>
+      <div class="grid2">
+        <label>SKU<input name="sku" required placeholder="Code interne / fournisseur"></label>
+        <label>Nom<input name="name" required placeholder="Nom de l’article"></label>
+        <label>Catégorie<input name="category" placeholder="Ex: Ingrédients"></label>
+        <label>Lieu<input name="location" placeholder="Rayon A2…"></label>
+        <label>Stock<input name="qty" type="number" step="1" min="0" value="0"></label>
+        <label>Stock min<input name="minQty" type="number" step="1" min="0" value="0"></label>
+        <label>Coût (€/u)<input name="cost" type="number" step="0.01" min="0" value="0"></label>
+        <label>Prix (€/u)<input name="price" type="number" step="0.01" min="0" value="0"></label>
+        <label class="full">Fournisseur<input name="supplier" placeholder="Nom du fournisseur"></label>
+        <label class="full">Notes<textarea name="notes" rows="2" placeholder="Infos diverses, conditionnement…"></textarea></label>
+      </div>
+      <menu class="dialog-actions">
+        <button value="cancel" class="secondary">Annuler</button>
+        <button id="saveItem" value="default" class="primary">Enregistrer</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <template id="rowTemplate">
+    <tr>
+      <td class="mono"></td>
+      <td class="name"></td>
+      <td class="category"></td>
+      <td class="qty"></td>
+      <td class="minQty"></td>
+      <td class="cost"></td>
+      <td class="price"></td>
+      <td class="location"></td>
+      <td class="supplier"></td>
+      <td class="updatedAt"></td>
+      <td class="right actions-cell"></td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
